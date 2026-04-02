@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سيارتي — مستشارك الذكي للسيارات في الجزائر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C870;
+    --gold-dark: #9A7A30;
+    --dark: #0A0C10;
+    --dark-2: #111318;
+    --dark-3: #1A1D25;
+    --dark-4: #22262F;
+    --text: #E8E8E8;
+    --text-muted: #8A8FA0;
+    --accent: #2A6EBB;
+    --accent-2: #1A4F8A;
+    --red: #C0392B;
+    --green: #27AE60;
+    --border: rgba(201,168,76,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== BACKGROUND ===== */
+  .bg-canvas {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 90% 80%, rgba(42,110,187,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse 40% 30% at 5% 50%, rgba(201,168,76,0.04) 0%, transparent 50%),
+      var(--dark);
+  }
+  .bg-canvas::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: relative; z-index: 10;
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 75px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,12,16,0.9);
+    backdrop-filter: blur(20px);
+  }
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 1.5rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+  }
+  .badge-ai {
+    font-size: 0.65rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: white; padding: 2px 8px; border-radius: 20px;
+    letter-spacing: 1px; text-transform: uppercase;
+    -webkit-text-fill-color: white;
+    font-family: 'Cairo', sans-serif;
+  }
+  .header-right {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 0.85rem; color: var(--text-muted);
+  }
+  .header-right span { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse-dot 2s infinite; }
+  @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative; z-index: 5;
+    text-align: center;
+    padding: 70px 20px 50px;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold); border-radius: 30px; padding: 6px 18px;
+    font-size: 0.8rem; font-weight: 600; margin-bottom: 24px;
+    letter-spacing: 0.5px;
+    animation: fadeDown 0.8s ease;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900; line-height: 1.2;
+    margin-bottom: 16px;
+    animation: fadeDown 0.9s ease;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light), #FFFACD);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 1.05rem; color: var(--text-muted);
+    max-width: 520px; margin: 0 auto 10px;
+    line-height: 1.7; font-weight: 400;
+    animation: fadeDown 1s ease;
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== MAIN CARD ===== */
+  .main-container {
+    position: relative; z-index: 5;
+    max-width: 860px; margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  .form-card {
+    background: var(--dark-2);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.05);
+    animation: fadeUp 1s ease 0.2s both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .form-title {
+    font-size: 1.1rem; font-weight: 700; color: var(--gold);
+    margin-bottom: 28px; display: flex; align-items: center; gap: 10px;
+    padding-bottom: 16px; border-bottom: 1px solid var(--border);
+  }
+  .form-title::before {
+    content: ''; display: block;
+    width: 4px; height: 20px; border-radius: 2px;
+    background: linear-gradient(var(--gold), var(--gold-dark));
+  }
+
+  /* ===== GRID ===== */
+  .form-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px; margin-bottom: 20px;
+  }
+  .form-grid.full { grid-template-columns: 1fr; }
+  @media(max-width:600px) { .form-grid { grid-template-columns: 1fr; } }
+
+  /* ===== FORM ELEMENTS ===== */
+  .field { display: flex; flex-direction: column; gap: 8px; }
+  .field label {
+    font-size: 0.82rem; font-weight: 600;
+    color: var(--text-muted); text-transform: uppercase;
+    letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px;
+  }
+  .field label .icon { font-size: 1rem; }
+
+  input[type="number"], select, textarea {
+    background: var(--dark-3);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 13px 16px;
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    width: 100%;
+    transition: all 0.3s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+  input[type="number"]:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+    background: var(--dark-4);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+  }
+  select option { background: var(--dark-3); }
+  textarea { resize: vertical; min-height: 90px; }
+
+  /* ===== GENDER SELECTOR ===== */
+  .gender-group {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .gender-btn {
+    background: var(--dark-3);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 14px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s;
+    color: var(--text-muted);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .gender-btn:hover { border-color: rgba(201,168,76,0.4); color: var(--text); }
+  .gender-btn.active {
+    background: rgba(201,168,76,0.12);
+    border-color: var(--gold);
+    color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.08);
+  }
+  .gender-btn .g-icon { font-size: 1.8rem; margin-bottom: 6px; display: block; }
+
+  /* ===== CHECKBOXES ===== */
+  .checks-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+  }
+  .check-item {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--dark-3);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 10px 13px;
+    cursor: pointer;
+    transition: all 0.25s;
+    user-select: none;
+  }
+  .check-item:hover { border-color: rgba(201,168,76,0.3); }
+  .check-item input[type="checkbox"] { display: none; }
+  .check-box {
+    width: 18px; height: 18px; border-radius: 5px;
+    border: 2px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: all 0.2s;
+  }
+  .check-item input:checked ~ .check-box {
+    background: var(--gold); border-color: var(--gold);
+  }
+  .check-item input:checked ~ .check-box::after { content: '✓'; font-size: 0.7rem; color: black; font-weight: 900; }
+  .check-item input:checked ~ .check-label { color: var(--gold); }
+  .check-label { font-size: 0.85rem; font-weight: 500; }
+
+  /* ===== BUDGET SLIDER ===== */
+  .budget-display {
+    font-size: 1.6rem; font-weight: 900;
+    color: var(--gold);
+    text-align: center; margin: 8px 0;
+    letter-spacing: -0.5px;
+  }
+  .budget-display small { font-size: 0.75rem; color: var(--text-muted); font-weight: 400; }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%; height: 6px;
+    background: linear-gradient(90deg, var(--gold) var(--pct, 50%), var(--dark-4) var(--pct, 50%));
+    border-radius: 3px; outline: none; cursor: pointer;
+    padding: 0;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    box-shadow: 0 2px 10px rgba(201,168,76,0.5);
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+  .budget-marks {
+    display: flex; justify-content: space-between;
+    font-size: 0.72rem; color: var(--text-muted); margin-top: 6px;
+  }
+
+  /* ===== SUBMIT BUTTON ===== */
+  .btn-submit {
+    width: 100%;
+    padding: 17px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+    border: none; border-radius: 14px;
+    color: #0A0C10;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.05rem; font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 0.3px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+    position: relative; overflow: hidden;
+    margin-top: 10px;
+  }
+  .btn-submit::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%);
+    transform: translateX(-100%); transition: transform 0.5s;
+  }
+  .btn-submit:hover::before { transform: translateX(100%); }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.45); }
+  .btn-submit:active { transform: translateY(0); }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  /* ===== LOADING ===== */
+  #loading {
+    display: none; text-align: center; padding: 50px;
+    animation: fadeUp 0.4s ease;
+  }
+  .loader-car {
+    font-size: 3rem; animation: bounce-car 1s ease-in-out infinite;
+    margin-bottom: 16px; display: block;
+  }
+  @keyframes bounce-car {
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-10px); }
+  }
+  .loader-text {
+    font-size: 1rem; color: var(--text-muted); margin-bottom: 20px;
+  }
+  .loader-bar {
+    width: 220px; height: 4px; background: var(--dark-4);
+    border-radius: 2px; margin: 0 auto; overflow: hidden;
+  }
+  .loader-bar-inner {
+    height: 100%; width: 40%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+    border-radius: 2px;
+    animation: loading-slide 1.2s ease-in-out infinite;
+  }
+  @keyframes loading-slide {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(350%); }
+  }
+
+  /* ===== RESULT ===== */
+  #result-section { display: none; animation: fadeUp 0.6s ease; }
+
+  .result-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 18px; border-bottom: 1px solid var(--border);
+  }
+  .result-header h2 {
+    font-size: 1.3rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .result-header p { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* CAR CARD */
+  .car-card {
+    background: var(--dark-3);
+    border: 1px solid var(--border);
+    border-radius: 20px; overflow: hidden;
+    margin-bottom: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .car-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+
+  .car-card-inner { display: flex; gap: 0; flex-wrap: wrap; }
+
+  .car-image-zone {
+    width: 280px; flex-shrink: 0;
+    background: var(--dark-4);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    position: relative;
+    min-height: 200px;
+  }
+  @media(max-width:650px) { .car-image-zone { width: 100%; min-height: 180px; } }
+
+  .car-image-zone img {
+    max-width: 100%; max-height: 170px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 25px rgba(0,0,0,0.5));
+    transition: transform 0.4s;
+  }
+  .car-card:hover .car-image-zone img { transform: scale(1.05) translateY(-4px); }
+
+  .car-rank {
+    position: absolute; top: 12px; right: 12px;
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 0.85rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+  .rank-1 { background: linear-gradient(135deg, #C9A84C, #E8C870); color: #0a0c10; }
+  .rank-2 { background: linear-gradient(135deg, #8A8FA0, #B0B5C0); color: #0a0c10; }
+  .rank-3 { background: linear-gradient(135deg, #8C4A2F, #C06B40); color: white; }
+
+  .car-info {
+    flex: 1; padding: 22px 24px;
+    display: flex; flex-direction: column;
+  }
+
+  .car-name {
+    font-size: 1.3rem; font-weight: 900;
+    margin-bottom: 4px;
+    background: linear-gradient(135deg, #fff, #ccc);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .car-tagline {
+    font-size: 0.82rem; color: var(--text-muted);
+    margin-bottom: 14px; font-weight: 400;
+  }
+
+  .car-price-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 8px;
+    padding: 5px 12px;
+    color: var(--gold);
+    font-weight: 800; font-size: 0.95rem;
+    margin-bottom: 16px;
+    width: fit-content;
+  }
+
+  .car-specs-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 8px; margin-bottom: 14px;
+  }
+  .spec-item {
+    background: var(--dark-2);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .spec-label { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+  .spec-value { font-size: 0.88rem; font-weight: 700; color: var(--text); }
+
+  .car-pros {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+  }
+  .pro-tag {
+    background: rgba(39,174,96,0.1);
+    border: 1px solid rgba(39,174,96,0.25);
+    color: #4dca7f;
+    font-size: 0.75rem; font-weight: 600;
+    padding: 3px 10px; border-radius: 20px;
+  }
+
+  .ai-note {
+    font-size: 0.82rem; color: var(--text-muted);
+    line-height: 1.6; border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 10px; margin-top: auto;
+    font-style: italic;
+  }
+
+  /* MATCH SCORE */
+  .match-score {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+  }
+  .score-label { font-size: 0.75rem; color: var(--text-muted); }
+  .score-bar {
+    flex: 1; height: 5px; background: var(--dark-4); border-radius: 3px; overflow: hidden;
+  }
+  .score-fill {
+    height: 100%; border-radius: 3px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+    transition: width 1s ease;
+  }
+  .score-pct { font-size: 0.78rem; font-weight: 700; color: var(--gold); }
+
+  /* NO RESULT */
+  .no-result {
+    text-align: center; padding: 50px 20px;
+    color: var(--text-muted);
+  }
+  .no-result .icon { font-size: 3rem; margin-bottom: 12px; display: block; }
+
+  /* RESET */
+  .btn-reset {
+    width: 100%; padding: 12px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-muted);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem; font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 12px;
+  }
+  .btn-reset:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex; gap: 1px;
+    background: var(--dark-3); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    margin-bottom: 30px;
+  }
+  .stat-item {
+    flex: 1; text-align: center; padding: 16px 12px;
+    background: var(--dark-2);
+    transition: background 0.2s;
+  }
+  .stat-item:hover { background: var(--dark-3); }
+  .stat-num { font-size: 1.4rem; font-weight: 900; color: var(--gold); }
+  .stat-lbl { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* FOOTER */
+  footer {
+    position: relative; z-index: 5;
+    text-align: center; padding: 30px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted); font-size: 0.8rem; line-height: 1.8;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* TOOLTIP */
+  .field-hint {
+    font-size: 0.72rem; color: var(--text-muted); margin-top: -4px;
+    font-weight: 400;
+  }
+
+  /* SECTION DIVIDER */
+  .section-sep {
+    display: flex; align-items: center; gap: 12px;
+    margin: 6px 0 18px;
+    color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .section-sep::before, .section-sep::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-canvas"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">🚗</div>
+    <div>
+      سيارتي
+      <div><span class="badge-ai" style="font-size:0.6rem">AI Powered</span></div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span><span class="dot"></span> الذكاء الاصطناعي نشيط</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">🇩🇿 &nbsp; موقع مخصص للمستهلك الجزائري</div>
+  <h1>اكتشف <span>سيارتك المثالية</span><br>بالدينار الجزائري</h1>
+  <p>أدخل ميزانيتك واحتياجاتك، وسيقوم مستشارنا الذكي باختيار أفضل 3 سيارات مناسبة لك من السوق الجزائري</p>
+</section>
+
+<!-- STATS -->
+<div class="main-container">
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">+200</div><div class="stat-lbl">طراز سيارة</div></div>
+    <div class="stat-item"><div class="stat-num">AI</div><div class="stat-lbl">تحليل ذكي</div></div>
+    <div class="stat-item"><div class="stat-num">DZD</div><div class="stat-lbl">بالدينار الجزائري</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-lbl">مجاني</div></div>
+  </div>
+
+  <!-- FORM CARD -->
+  <div class="form-card" id="form-section">
+    <div class="form-title">📋 &nbsp; أخبرنا عن نفسك واحتياجاتك</div>
+
+    <!-- GENDER -->
+    <div class="section-sep">الجنس</div>
+    <div class="field" style="margin-bottom:20px">
+      <label><span class="icon">👤</span> الجنس</label>
+      <div class="gender-group">
+        <button type="button" class="gender-btn" id="btn-male" onclick="selectGender('male')">
+          <span class="g-icon">👨</span> ذكر
+        </button>
+        <button type="button" class="gender-btn" id="btn-female" onclick="selectGender('female')">
+          <span class="g-icon">👩</span> أنثى
+        </button>
+      </div>
+    </div>
+
+    <!-- BUDGET -->
+    <div class="section-sep">الميزانية</div>
+    <div class="field" style="margin-bottom:20px">
+      <label><span class="icon">💰</span> الميزانية المتاحة</label>
+      <div class="budget-display">
+        <span id="budget-val">2,500,000</span>
+        <small> دج</small>
+      </div>
+      <input type="range" id="budget-range" min="500000" max="15000000" step="100000" value="2500000" oninput="updateBudget(this.value)">
+      <div class="budget-marks">
+        <span>500,000 دج</span>
+        <span>7,500,000 دج</span>
+        <span>15,000,000 دج</span>
+      </div>
+    </div>
+
+    <!-- AGE & USE -->
+    <div class="section-sep">بيانات الاستخدام</div>
+    <div class="form-grid">
+      <div class="field">
+        <label><span class="icon">🎂</span> الفئة العمرية</label>
+        <select id="age-group">
+          <option value="">اختر...</option>
+          <option value="18-25">18 – 25 سنة (شاب)</option>
+          <option value="26-35">26 – 35 سنة (بالغ)</option>
+          <option value="36-50">36 – 50 سنة (ناضج)</option>
+          <option value="50+">50+ سنة (خبير)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label><span class="icon">🛣️</span> الاستخدام الأساسي</label>
+        <select id="usage">
+          <option value="">اختر...</option>
+          <option value="city">جولات في المدينة يومياً</option>
+          <option value="highway">السفر بين الولايات</option>
+          <option value="family">عائلي (رحلات ونزهات)</option>
+          <option value="work">للعمل والتنقل المهني</option>
+          <option value="offroad">طرق وعرة وجبلية</option>
+          <option value="mixed">استخدام مختلط</option>
+        </select>
+      </div>
+      <div class="field">
+        <label><span class="icon">👨‍👩‍👧</span> عدد أفراد العائلة</label>
+        <select id="family-size">
+          <option value="">اختر...</option>
+          <option value="1">وحدي أو اثنان</option>
+          <option value="4">3 – 4 أشخاص</option>
+          <option value="6">5 – 6 أشخاص</option>
+          <option value="7+">7 أشخاص أو أكثر</option>
+        </select>
+      </div>
+      <div class="field">
+        <label><span class="icon">⛽</span> نوع الوقود المفضل</label>
+        <select id="fuel-pref">
+          <option value="">لا يهم</option>
+          <option value="essence">بنزين (Essence)</option>
+          <option value="diesel">ديزل (Gazoil)</option>
+          <option value="hybrid">هجين (Hybride)</option>
+          <option value="electric">كهربائي</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- PREFERENCES -->
+    <div class="section-sep">أولوياتك في السيارة</div>
+    <div class="field" style="margin-bottom:20px">
+      <label><span class="icon">⭐</span> ما الذي يهمك أكثر؟ (اختر ما تريد)</label>
+      <div class="checks-grid">
+        <label class="check-item">
+          <input type="checkbox" class="pref-check" value="economy">
+          <div class="check-box"></div>
+          <span class="check-label">🔋 اقتصاد الوقود</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" class="pref-check" value="safety">
+          <div class="check-box"></div>
+          <span class="check-label">🛡️ الأمان</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" class="pref-check" value="space">
+          <div class="check-box"></div>
+          <span class="check-label">📦 مساحة التخزين</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" class="pref-check" value="performance">
+          <div class="check-box"></div>
+          <span class="check-label">🏎️ الأداء والقوة</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" class="pref-check" value="luxury">
+          <div class="check-box"></div>
+          <span class="check-label">💎 الرفاهية والفخامة</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" class="pref-check" value="maintenance">
+          <div class="check-box"></div>
+          <span class="check-label">🔧 سهولة الصيانة</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" class="pref-check" value="modern">
+          <div class="check-box"></div>
+          <span class="check-label">📱 التقنية الحديثة</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" class="pref-check" value="resale">
+          <div class="check-box"></div>
+          <span class="check-label">💹 قيمة إعادة البيع</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- EXTRA INFO -->
+    <div class="section-sep">معلومات إضافية (اختياري)</div>
+    <div class="field" style="margin-bottom:24px">
+      <label><span class="icon">✍️</span> هل لديك متطلبات خاصة؟</label>
+      <textarea id="extra-info" placeholder="مثال: أحتاج سيارة كبير صندوق الخلف لأحمل بضاعتي، أو أسافر كثيراً بين الجزائر العاصمة ووهران..."></textarea>
+    </div>
+
+    <button class="btn-submit" id="submit-btn" onclick="analyzeProfile()">
+      <span>🔍</span> ابحث عن سيارتي المثالية بالذكاء الاصطناعي
+    </button>
+  </div>
+
+  <!-- LOADING -->
+  <div id="loading" class="form-card" style="margin-top:0">
+    <span class="loader-car">🚗</span>
+    <div class="loader-text">يقوم الذكاء الاصطناعي بتحليل احتياجاتك...</div>
+    <div class="loader-bar"><div class="loader-bar-inner"></div></div>
+    <p style="margin-top:16px;font-size:0.8rem;color:var(--text-muted)">يتم مقارنة مئات الطرازات بناءً على ميزانيتك وتفضيلاتك</p>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result-section" class="form-card" style="margin-top:0">
+    <div class="result-header">
+      <div style="font-size:2rem">🏆</div>
+      <div>
+        <h2>أفضل 3 سيارات لك</h2>
+        <p id="result-subtitle">بناءً على تحليل ذكاء اصطناعي دقيق لاحتياجاتك</p>
+      </div>
+    </div>
+    <div id="cars-container"></div>
+    <button class="btn-reset" onclick="resetForm()">🔄 &nbsp; ابحث من جديد بمعايير مختلفة</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="font-size:1.5rem;margin-bottom:8px">🇩🇿</div>
+  <strong style="color:var(--text)">سيارتي — مستشارك الذكي</strong><br>
+  منصة جزائرية مدعومة بالذكاء الاصطناعي لمساعدتك في اختيار سيارتك بثقة<br>
+  <span style="color:var(--gold)">جميع الأسعار تقريبية بالدينار الجزائري · السوق الجزائري 2024–2025</span>
+</footer>
+
+<script>
+// ===== STATE =====
+let selectedGender = '';
+let budgetValue = 2500000;
+
+// ===== GENDER =====
+function selectGender(g) {
+  selectedGender = g;
+  document.getElementById('btn-male').classList.toggle('active', g === 'male');
+  document.getElementById('btn-female').classList.toggle('active', g === 'female');
+}
+
+// ===== BUDGET =====
+function updateBudget(val) {
+  budgetValue = parseInt(val);
+  document.getElementById('budget-val').textContent = parseInt(val).toLocaleString('ar-DZ');
+  const pct = ((val - 500000) / (15000000 - 500000)) * 100;
+  document.getElementById('budget-range').style.setProperty('--pct', pct + '%');
+}
+updateBudget(2500000);
+
+// ===== COLLECT PREFS =====
+function getPreferences() {
+  return [...document.querySelectorAll('.pref-check:checked')].map(c => c.value);
+}
+
+// ===== ANALYZE =====
+async function analyzeProfile() {
+  if (!selectedGender) { alert('يرجى اختيار الجنس أولاً'); return; }
+  const usage = document.getElementById('usage').value;
+  const ageGroup = document.getElementById('age-group').value;
+  if (!ageGroup) { alert('يرجى اختيار الفئة العمرية'); return; }
+
+  const gender = selectedGender === 'male' ? 'ذكر' : 'أنثى';
+  const familySize = document.getElementById('family-size').value;
+  const fuelPref = document.getElementById('fuel-pref').value;
+  const prefs = getPreferences();
+  const extra = document.getElementById('extra-info').value;
+  const budget = budgetValue;
+
+  // SHOW LOADING
+  document.getElementById('form-section').style.display = 'none';
+  document.getElementById('loading').style.display = 'block';
+  document.getElementById('result-section').style.display = 'none';
+
+  const usageMap = {
+    city:'جولات يومية في المدينة', highway:'السفر بين الولايات',
+    family:'عائلي ونزهات', work:'عمل مهني', offroad:'طرق وعرة وجبلية', mixed:'استخدام مختلط', '':'غير محدد'
+  };
+  const familyMap = { '1':'شخص أو شخصان', '4':'3-4 أشخاص', '6':'5-6 أشخاص', '7+':'7 أشخاص أو أكثر', '':'غير محدد' };
+  const fuelMap = { essence:'بنزين', diesel:'ديزل', hybrid:'هجين', electric:'كهربائي', '':'لا يهم' };
+  const prefsAr = prefs.map(p => ({economy:'اقتصاد الوقود',safety:'الأمان',space:'مساحة تخزين',performance:'أداء وقوة',luxury:'رفاهية',maintenance:'سهولة صيانة',modern:'تقنية حديثة',resale:'قيمة إعادة البيع'}[p])).join(', ');
+
+  const prompt = `أنت خبير سيارات متخصص في السوق الجزائري. مستخدم يطلب منك توصية بـ 3 سيارات مناسبة له.
+
+بيانات المستخدم:
+- الجنس: ${gender}
+- الفئة العمرية: ${ageGroup}
+- الميزانية: ${budget.toLocaleString()} دينار جزائري
+- طريقة الاستخدام: ${usageMap[usage]}
+- حجم العائلة: ${familyMap[familySize]}
+- الوقود المفضل: ${fuelMap[fuelPref]}
+- الأولويات: ${prefsAr || 'لم يحدد'}
+- معلومات إضافية: ${extra || 'لا يوجد'}
+
+اختر أفضل 3 سيارات متوفرة في السوق الجزائري ضمن الميزانية المذكورة (أو قريبة منها بفارق 10%).
+
+أجب حصراً بـ JSON صالح فقط، بدون أي نص قبله أو بعده، بدون backticks. الشكل التالي بالضبط:
+[
+  {
+    "rank": 1,
+    "name": "اسم السيارة الكامل (الماركة والموديل والسنة)",
+    "tagline": "جملة تسويقية مختصرة بالعربية",
+    "price_min": رقم أدنى سعر بالدينار,
+    "price_max": رقم أقصى سعر بالدينار,
+    "image_search": "car brand model year white studio photo",
+    "match_score": رقم من 70 إلى 99,
+    "engine": "مواصفات المحرك",
+    "power": "القوة بالحصان",
+    "fuel_type": "نوع الوقود",
+    "fuel_consumption": "معدل استهلاك الوقود",
+    "gearbox": "نوع ناقل الحركة",
+    "seats": رقم عدد المقاعد,
+    "drive": "نظام الدفع (أمامي / خلفي / رباعي)",
+    "safety_stars": رقم تقييم النجوم (من 5),
+    "origin": "بلد الصنع",
+    "pros": ["ميزة 1", "ميزة 2", "ميزة 3", "ميزة 4"],
+    "ai_note": "تحليل ذكاء اصطناعي شخصي يشرح لماذا هذه السيارة مناسبة تحديداً لهذا المستخدم بناءً على بياناته (جملتان أو ثلاث)"
+  }
+]`;
+
+  try {
+    const resp = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1800,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+
+    const data = await resp.json();
+    let text = data.content.map(i => i.text || '').join('');
+    text = text.replace(/```json|```/g, '').trim();
+
+    let cars;
+    try { cars = JSON.parse(text); }
+    catch(e) {
+      const match = text.match(/\[[\s\S]*\]/);
+      if (match) cars = JSON.parse(match[0]);
+      else throw new Error('JSON parse failed');
+    }
+
+    displayResults(cars, gender, budget);
+
+  } catch (err) {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('form-section').style.display = 'block';
+    alert('حدث خطأ في الاتصال بالذكاء الاصطناعي. يرجى المحاولة مجدداً.');
+    console.error(err);
+  }
+}
+
+// ===== DISPLAY =====
+const CAR_IMAGES = {
+  // fallback images per common cars
+  'toyota': 'https://www.motortrend.com/uploads/2022/10/2022-Toyota-Camry-LE-front-three-quarter.jpg',
+  'default': 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=500&q=80'
+};
+
+function displayResults(cars, gender, budget) {
+  document.getElementById('loading').style.display = 'none';
+
+  const rankEmoji = ['🥇','🥈','🥉'];
+  const rankClass = ['rank-1','rank-2','rank-3'];
+
+  let html = '';
+  cars.forEach((car, i) => {
+    const priceRange = `${car.price_min.toLocaleString('ar-DZ')} – ${car.price_max.toLocaleString('ar-DZ')} دج`;
+    const pros = (car.pros || []).map(p => `<span class="pro-tag">✓ ${p}</span>`).join('');
+    const stars = '★'.repeat(car.safety_stars || 4) + '☆'.repeat(5 - (car.safety_stars || 4));
+    const imgSrc = getCarImage(car.name, car.image_search);
+
+    html += `
+    <div class="car-card" style="animation-delay:${i*0.15}s">
+      <div class="car-card-inner">
+        <div class="car-image-zone">
+          <div class="car-rank ${rankClass[i]}">${i+1}</div>
+          <img src="${imgSrc}" alt="${car.name}"
+               onerror="this.src='https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400&q=80'"
+               loading="lazy">
+        </div>
+        <div class="car-info">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <span style="font-size:1.2rem">${rankEmoji[i]}</span>
+            <div class="car-name">${car.name}</div>
+          </div>
+          <div class="car-tagline">${car.tagline}</div>
+
+          <div class="match-score">
+            <span class="score-label">تطابق مع احتياجاتك:</span>
+            <div class="score-bar"><div class="score-fill" style="width:${car.match_score}%"></div></div>
+            <span class="score-pct">${car.match_score}%</span>
+          </div>
+
+          <div class="car-price-badge">💰 ${priceRange}</div>
+
+          <div class="car-specs-grid">
+            <div class="spec-item"><div class="spec-label">⚙️ المحرك</div><div class="spec-value">${car.engine || '—'}</div></div>
+            <div class="spec-item"><div class="spec-label">💪 القوة</div><div class="spec-value">${car.power || '—'}</div></div>
+            <div class="spec-item"><div class="spec-label">⛽ الوقود</div><div class="spec-value">${car.fuel_type || '—'}</div></div>
+            <div class="spec-item"><div class="spec-label">🔄 ناقل الحركة</div><div class="spec-value">${car.gearbox || '—'}</div></div>
+            <div class="spec-item"><div class="spec-label">💧 الاستهلاك</div><div class="spec-value">${car.fuel_consumption || '—'}</div></div>
+            <div class="spec-item"><div class="spec-label">💺 المقاعد</div><div class="spec-value">${car.seats || '—'} مقاعد</div></div>
+            <div class="spec-item"><div class="spec-label">🚗 الدفع</div><div class="spec-value">${car.drive || '—'}</div></div>
+            <div class="spec-item"><div class="spec-label">🛡️ الأمان</div><div class="spec-value">${stars}</div></div>
+            <div class="spec-item"><div class="spec-label">🌍 المنشأ</div><div class="spec-value">${car.origin || '—'}</div></div>
+          </div>
+
+          <div class="car-pros">${pros}</div>
+
+          <div class="ai-note">
+            🤖 <strong style="color:var(--gold-light)">تحليل الذكاء الاصطناعي:</strong> ${car.ai_note}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  });
+
+  document.getElementById('cars-container').innerHTML = html;
+  document.getElementById('result-subtitle').textContent =
+    `ميزانية ${budget.toLocaleString('ar-DZ')} دج · ${gender} · تحليل شخصي دقيق`;
+  document.getElementById('result-section').style.display = 'block';
+
+  // Animate score bars
+  setTimeout(() => {
+    document.querySelectorAll('.score-fill').forEach(el => {
+      el.style.width = el.style.width; // trigger reflow
+    });
+  }, 100);
+}
+
+// ===== IMAGE RESOLVER =====
+function getCarImage(name, searchHint) {
+  const nameLower = name.toLowerCase();
+
+  // Map known cars to reliable image URLs
+  const knownCars = [
+    { keys:['dacia duster','duster'], url:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Dacia_Duster_II_IMG_3016.jpg/1200px-Dacia_Duster_II_IMG_3016.jpg'},
+    { keys:['dacia logan','logan'], url:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Dacia_Logan_II_IMG_0434.jpg/1200px-Dacia_Logan_II_IMG_0434.jpg'},
+    { keys:['dacia sandero','sandero'], url:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Dacia_Sandero_Stepway_III_%28FL%29.jpg/1280px-Dacia_Sandero_Stepway_%28III%29_%28facelift%2C_2024%29%2C_front_8.22.22.jpg'},
+    { keys:['hyundai tucson','tucson'], url:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/2021_Hyundai_Tucson_%28NX4%29_Elite_2WD_wagon_%282021-08-24%29_01.jpg/1200px-2021_Hyundai_Tucson_%28NX4%29_Elite_2WD_wagon_%282021-08-24%29_01.jpg'},
+    { keys:['hyundai elantra','elantra'], url:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/2021_Hyundai_Elantra_SE_%28US%29%2C_front_8.15.20.jpg/1200px-2021_Hyundai_Elantra_SE_%28US%29%2C_front_8.15.20.jpg'},
+    { keys:['kia sportage','sportage'], url:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/2022_Kia_Sportage_NQ5_LX_2WD%2C_front_11.5.22.jpg/1200px-2022_Kia_Sportage_NQ5_LX_2WD%2C_front_11.5.22.jpg'},
+    { keys:['toyota corolla','corolla'], url:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/2022_Toyota_Corolla_LE_%28US%29%2C_front_8.8.21.jpg/1200px-2022_Toyota_Corolla_LE_%28US%29%2C_front_8.8.21.jpg'},
+    { keys:['toyota hilux','hilux'], url:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/2023_Toyota_Hilux_GR-S_%28AN120%29_SR5_double_cab_%282023-06-14%29_01.jpg/1200px-2023_Toyota_Hilux_GR-S_%28AN120%29_SR5_double_cab_%282023-06-14%29_01.jpg'},
+    { keys:['suzuki vitara','vitara'], url:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Suzuki_Vitara_IV_20200302.jpg/1200px-Suzuki_Vitara_IV_20200302.jpg'},
+    { keys:['volkswagen golf','golf'], url:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/VW_Golf_VIII_2.0_TDI_Style_Grau_Seite.jpg/1200px-VW_Golf_VIII_2.0_TDI_Style_Grau_Seite.jpg'},
+    { keys:['peugeot 208','208'], url:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/2019_Peugeot_208_1.2_PureTech_Active_Premium_%28facelift%29%2C_front_8.16.19.jpg/1200px-2019_Peugeot_208_1.2_PureTech_Active_Premium_%28facelift%29%2C_front_8.16.19.jpg'},
+    { keys:['peugeot 2008','2008'], url:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/2019_Peugeot_2008_1.2_PureTech_Active_Premium_%28facelift%29%2C_front_8.16.19.jpg/1200px-2019_Peugeot_2008_1.2_PureTech_Active_Premium_%28facelift%29%2C_front_8.16.19.jpg'},
+    { keys:['renault symbol','symbol'], url:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Renault_Symbol_III_2012.jpg/1200px-Renault_Symbol_III_2012.jpg'},
+    { keys:['skoda octavia','octavia'], url:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/2020_Skoda_Octavia_IV_1.5_TSI_ACT_SE_%28UK%29%2C_front_8.11.20.jpg/1200px-2020_Skoda_Octavia_IV_1.5_TSI_ACT_SE_%28UK%29%2C_front_8.11.20.jpg'},
+    { keys:['hyundai i10','i10'], url:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/2020_Hyundai_i10_1.0_MPi_SE_%28UK%29%2C_front_8.11.20.jpg/1200px-2020_Hyundai_i10_1.0_MPi_SE_%28UK%29%2C_front_8.11.20.jpg'},
+  ];
+
+  for (const entry of knownCars) {
+    if (entry.keys.some(k => nameLower.includes(k))) return entry.url;
+  }
+
+  // Generic fallback by category
+  if (nameLower.includes('suv') || nameLower.includes('4x4')) {
+    return 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=500&q=80';
+  }
+  if (nameLower.includes('pickup') || nameLower.includes('camion')) {
+    return 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=500&q=80';
+  }
+  return 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=500&q=80';
+}
+
+// ===== RESET =====
+function resetForm() {
+  document.getElementById('result-section').style.display = 'none';
+  document.getElementById('form-section').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
